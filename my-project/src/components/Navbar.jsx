@@ -1,9 +1,40 @@
 import React from 'react'
-import { ShoppingCart, Plus, Minus, X, Menu, ChefHat } from 'lucide-react';
+import { useState } from 'react';
+import { ShoppingCart, Plus, Minus, X, Menu, ChefHat, LogIn,LogOut } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
+import { NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
-  const { cart, cartItemCount, cartTotal, removeFromCart, updateQuantity, isCartOpen, setIsCartOpen, isMobileMenuOpen, setIsMobileMenuOpen } = useAppContext();
+  const { cart, cartItemCount, cartTotal, removeFromCart, updateQuantity, isCartOpen, setIsCartOpen, isMobileMenuOpen, setIsMobileMenuOpen, user, login, showUserLogin, setShowUserLogin} = useAppContext();
+const navigate = useNavigate();
+
+  const [username, setUsername] = useState(true);
+
+  const handleLogin = () => {
+    if (username.trim()) {
+      login(username);
+      setUsername('');
+    } else {
+      alert("Please enter a name!");
+    }
+  };
+
+   const logout = async()=>{
+        setUser(null);
+        navigate('/')
+    }
+
+    const showUserIsLoggedIn = () => {
+    }
+
+  const showActive = ({isActive}) =>{
+    return isActive ? 'text-emerald-600 font-semibold  border-b-2' : 'text-slate-700 hover:text-emerald-600 transition-colors font-medium'
+  }
+
+  const mobileShowActive = ({isActive}) =>{
+   return isActive ? 'bg-green-400 transition-colors w-20 py-2 px-3 rounded-md text-white': 'hover:bg-green-100 transition-colors w-20 py-2 px-3 rounded-md '
+  }
   return (
   <>
   {/* Navbar */}
@@ -18,10 +49,10 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#home" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Home</a>
-              <a href="#products" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Products</a>
-              <a href="#about" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">About</a>
-              <a href="#contact" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Contact</a>
+              <NavLink to="/" className={showActive}>Home</NavLink>
+              <NavLink to="products" className={showActive}>Products</NavLink>
+              <NavLink to="about" className={showActive}>About</NavLink>
+              <NavLink to="contact" className={showActive}>Contact</NavLink>
             </div>
 
             {/* Cart Button */}
@@ -37,6 +68,40 @@ const Navbar = () => {
                   </span>
                 )}
               </button>
+              {/* User Section */}
+              {user ? (
+                <div className="flex items-center space-x-3">
+                  <span className="text-slate-700 font-medium">
+                    Hello, {user.name}
+                  </span>
+                  <button
+                    onClick={logout}
+                    className="p-2 bg-red-500 text-white rounded-md hover:bg-red-600 flex items-center space-x-1"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center space-x-2">
+                  <input
+                    type="text"
+                    placeholder="Enter name"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    className="border border-slate-300 px-2 py-1 rounded-md text-sm"
+                  />
+                  <button
+                    // onClick={handleLogin}
+                    onClick={()=>setShowUserLogin(true)}
+                   
+                    className="p-2 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 flex items-center space-x-1"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>Login</span>
+                  </button>
+                </div>
+              )}
 
               {/* Mobile Menu Button */}
               <button
@@ -52,10 +117,10 @@ const Navbar = () => {
           {isMobileMenuOpen && (
             <div className="md:hidden py-4 border-t">
               <div className="flex flex-col space-y-3">
-                <a href="#home" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Home</a>
-                <a href="#products" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Products</a>
-                <a href="#about" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">About</a>
-                <a href="#contact" className="text-slate-700 hover:text-emerald-600 transition-colors font-medium">Contact</a>
+                <NavLink to="/" className={ mobileShowActive}>Home</NavLink>
+                <NavLink to="products" className={ mobileShowActive}>Products</NavLink>
+                <NavLink to="about" className={mobileShowActive}>About</NavLink>
+                <NavLink to="contact" className={ mobileShowActive}>Contact</NavLink>
               </div>
             </div>
           )}
@@ -78,6 +143,7 @@ const Navbar = () => {
               {cart.length === 0 ? (
                 <div className="text-center py-12">
                   <ShoppingCart className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+                  
                   <p className="text-slate-500 text-lg">Your cart is empty</p>
                 </div>
               ) : (

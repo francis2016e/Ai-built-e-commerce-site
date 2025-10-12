@@ -8,7 +8,7 @@ createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <AppContextProvider>
     <App />
-  </AppContextProvider>,
+  </AppContextProvider>
   </React.StrictMode>
   
 )
