@@ -5,8 +5,10 @@ import HomePage from './pages/HomePage';
 import ContactPage from './pages/ContactPage';
 import ProductsPage from './pages/ProductsPage';
 import AboutPage from "./pages/AboutPage";
-import AdminDashBoardPage from "./pages/AdminDashBoardPage";
+import AdminDashBoardPage from "./pages/AdminPage";
 import ClientDashBoardPage from "./pages/ClientDashBoardPage";
+import AddProducts from "./components/AddProducts";
+import SellerPage from "./pages/SellerPage"
 
 
 
@@ -22,6 +24,9 @@ function App() {
       <Route path="about" element={<AboutPage/>}/>
       <Route path="admin-dashboard" element={<AdminDashBoardPage/>}/>
       <Route path="client-dashboard" element={<ClientDashBoardPage/>}/>
+      <Route path="admin/addproducts" element={<AddProducts/>}/>
+      
+      <Route path="seller" element={<SellerPage />} />  
    
     </Route>
   )

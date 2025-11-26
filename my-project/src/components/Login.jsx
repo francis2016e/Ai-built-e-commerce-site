@@ -11,17 +11,19 @@ const Login = () => {
   const navigate = useNavigate();
 
 
-    const {setShowUserLogin,setUser, login} = useAppContext();
+    const {setShowUserLogin,setUser,login} = useAppContext();
 
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setUser({
+        
+        
+        login({
             email: "goodman@DafTransfer.com",
             name: "Goodman",
-        })
-        login(username, role);
-       navigate(role === "admin" ? "/admin-dashboard" : "/client-dashboard");
+            role: "client"
+        });
+       navigate('/');
         setShowUserLogin(false);
     }
 

@@ -1,8 +1,12 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 export const AppContext = createContext();
+import { toast } from "react-toastify";
+
+
 
 
 export const AppContextProvider = ({children}) => {
+  
 const products = [
     {
       id: 1,
@@ -107,6 +111,9 @@ const products = [
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [showUserLogin, setShowUserLogin] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isseller, setIsSeller] = useState(false);
+  const [admin, setIsAdmin] = useState(false);
 
   
 
@@ -114,11 +121,15 @@ const products = [
     setCart(prevCart => {
       const existingItem = prevCart.find(item => item.id === product.id);
       if (existingItem) {
+         toast.success(`${product.name} added to cart`, {
+      theme: "colored",
+    });
         return prevCart.map(item =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
+       
       }
       return [...prevCart, { ...product, quantity: 1 }];
     });
@@ -143,21 +154,33 @@ const products = [
 
   //setting user login state
 
-  const login = (username, role = "client") => {
-    setUser({ username, role });
-  };
-
-  // Logout
-  const logout = () => {
-    setUser(null);
-    setCart([]); 
-  };
-
+useEffect(() => {
+  const storedUser = localStorage.getItem("user");
+  if (storedUser) {
+    setUser(JSON.parse(storedUser));
+  }
+}, []);
 
   
 
 
-    const value= {cartTotal, cartItemCount, removeFromCart,updateQuantity, isCartOpen, isMobileMenuOpen, products, setIsCartOpen, setCart,  setIsMobileMenuOpen, addToCart, user, login, logout, showUserLogin, setShowUserLogin, cart};
+  // On successful login
+const login = (userData) => {
+  setUser(userData);
+  localStorage.setItem("user", JSON.stringify(userData));
+  
+};
+
+  
+
+
+// const logout = () => {
+//   setUser(null);
+//   localStorage.removeItem("user");
+//   navigate('/')
+// };
+
+    const value= {cartTotal, cartItemCount, removeFromCart,updateQuantity, isCartOpen, isMobileMenuOpen, products, setIsCartOpen, setCart,  setIsMobileMenuOpen, addToCart, user, login,  showUserLogin, setShowUserLogin, cart, setUser, searchTerm, setSearchTerm, isseller, setIsSeller, admin, setIsAdmin};
   return (
    
     <AppContext.Provider value = {value}>

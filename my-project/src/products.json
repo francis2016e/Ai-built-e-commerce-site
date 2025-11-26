@@ -1,0 +1,96 @@
+
+
+[
+  {
+    "id": 1,
+    "name": "Product A",
+    "price": 29.99,
+    "category": "Electronics",
+    "inStock": true,
+    "quantity": 100,
+    "status":"Delivered"
+   
+  },
+  {
+    "id": 2,
+    "name": "Product B",
+    "price": 49.99,
+    "category": "Home Appliances",
+    "inStock": false,
+    "quantity": 0,
+    "status":"Pending"
+    
+  },
+  {
+    "id": 3,
+    "name": "Product C",
+    "price": 19.99,
+    "category": "Books",
+    "inStock": true,
+    "quantity": 50
+    
+  },
+  {
+    "id": 4,
+    "name": "Product D",
+    "price": 99.99,
+    "category": "Fitness",
+    "inStock": true,
+    "quantity": 25
+    
+  },
+  {
+    "id": 5,
+    "name": "Product E",
+    "price": 15.99,
+    "category": "Toys",
+    "inStock": false,
+    "quantity": 0
+  },
+  {
+    "id": 6,
+    "name": "Product F",
+    "price": 59.99,
+    "category": "Clothing",
+    "inStock": true,
+    "quantity": 75
+
+  },
+  {
+    "id": 7,
+    "name": "Product G",
+    "price": 39.99,
+    "category": "Beauty",
+    "inStock": true,
+    "quantity": 40
+    
+  },
+  {
+    "id": 8,
+    "name": "Product H",
+    "price": 24.99,
+    "category": "Gadgets",
+    "inStock": false,
+    "quantity": 0
+    
+  },
+  {
+    "id": 9,
+    "name": "Product I",
+    "price": 12.99,
+    "category": "Stationery",
+    "inStock": true,
+    "quantity": 200
+    
+  },
+  {
+    "id": 10,
+    "name": "Product J",
+    "price": 79.99,
+    "category": "Outdoor",
+    "inStock": true,
+    "quantity": 30
+    
+  }
+
+]
